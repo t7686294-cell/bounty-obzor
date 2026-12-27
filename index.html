@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bounty Casino — обзор. Остров, где выигрывают</title>
+<style>
+  :root{
+    --ocean:#05121c; --ocean2:#0a2131; --deep:#071a27;
+    --aqua:#19d3c5; --aqua2:#38e8d8; --teal:#0f8f88;
+    --gold:#ffce54; --gold2:#f5b942; --coral:#ff5f7e;
+    --ink:#eaf7f6; --muted:#9db6bd; --line:rgba(255,255,255,.08);
+    --card:rgba(255,255,255,.04); --card2:rgba(255,255,255,.06);
+    --rad:20px; --maxw:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--ocean); color:var(--ink);
+    line-height:1.55; overflow-x:hidden; -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%}
+  .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 20px}
+  section{position:relative}
+  h1,h2,h3{line-height:1.12;letter-spacing:-.02em}
+  .eyebrow{color:var(--aqua);font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:.76rem;margin-bottom:12px}
+  .lead{color:var(--muted);font-size:clamp(1rem,1.1vw,1.12rem)}
+  .grad{background:linear-gradient(100deg,var(--aqua2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;gap:9px;font-weight:800;border-radius:999px;padding:14px 26px;font-size:.98rem;cursor:pointer;border:0;transition:transform .18s ease,box-shadow .18s ease;white-space:nowrap}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-gold{background:linear-gradient(100deg,var(--gold),var(--gold2));color:#2a1c00;box-shadow:0 10px 28px rgba(245,185,66,.3)}
+  .btn-aqua{background:linear-gradient(100deg,var(--aqua),var(--teal));color:#021613;box-shadow:0 10px 28px rgba(25,211,197,.28)}
+  .btn-ghost{background:var(--card2);color:var(--ink);border:1px solid var(--line)}
+  .btn-ghost:hover{background:rgba(255,255,255,.1)}
+
+  /* header */
+  header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(5,18,28,.72);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:20px;height:68px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.25rem;letter-spacing:-.02em}
+  .logo .mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:1.2rem;background:linear-gradient(135deg,var(--aqua),var(--teal));box-shadow:0 6px 18px rgba(25,211,197,.35)}
+  .logo small{display:block;font-size:.6rem;letter-spacing:.3em;color:var(--aqua);font-weight:700;text-transform:uppercase;margin-top:-2px}
+  .nav-links{display:flex;gap:22px;margin-left:16px}
+  .nav-links a{color:var(--muted);font-weight:600;font-size:.92rem;transition:color .15s}
+  .nav-links a:hover{color:var(--ink)}
+  .nav .spacer{flex:1}
+
+  /* hero */
+  .hero{padding:72px 0 40px;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;z-index:-2;
+    background:
+      radial-gradient(60% 55% at 78% 8%,rgba(25,211,197,.22),transparent 60%),
+      radial-gradient(50% 45% at 12% 25%,rgba(255,206,84,.15),transparent 60%),
+      radial-gradient(70% 60% at 50% 110%,rgba(15,143,136,.3),transparent 60%);}
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:140px;z-index:-1;
+    background:linear-gradient(transparent,var(--ocean));}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:var(--card2);border:1px solid var(--line);color:var(--aqua2);padding:7px 14px;border-radius:999px;font-size:.82rem;font-weight:700;margin-bottom:22px}
+  .hero h1{font-size:clamp(2.3rem,5.2vw,4rem);font-weight:900;margin-bottom:18px}
+  .hero p.lead{max-width:540px;margin-bottom:28px;font-size:clamp(1.02rem,1.3vw,1.18rem)}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:30px}
+  .hero-chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{display:inline-flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line);padding:8px 14px;border-radius:12px;font-size:.84rem;font-weight:600;color:var(--muted)}
+  .chip b{color:var(--ink)}
+
+  /* hero visual card */
+  .island{position:relative;aspect-ratio:1/1;max-width:380px;margin-left:auto;border-radius:30px;
+    background:linear-gradient(160deg,rgba(25,211,197,.16),rgba(255,206,84,.1));
+    border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
+  .island .sun{position:absolute;top:18%;right:18%;width:90px;height:90px;border-radius:50%;
+    background:radial-gradient(circle,var(--gold),var(--gold2));filter:blur(2px);box-shadow:0 0 70px rgba(255,206,84,.6)}
+  .island .emoji{font-size:clamp(5rem,16vw,8rem);filter:drop-shadow(0 12px 30px rgba(0,0,0,.4));z-index:2}
+  .island .wave{position:absolute;bottom:0;left:0;right:0;height:40%;
+    background:linear-gradient(transparent,rgba(15,143,136,.55));}
+  .float-tag{position:absolute;z-index:3;background:rgba(5,18,28,.86);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-weight:800;font-size:.9rem;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+  .float-tag small{display:block;font-weight:600;color:var(--muted);font-size:.68rem;text-transform:uppercase;letter-spacing:.08em}
+  .ft1{top:14px;left:-10px} .ft2{bottom:30px;right:-10px}
+  .ft1 b{color:var(--aqua2)} .ft2 b{color:var(--gold)}
+
+  /* stats strip */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:10px 0 70px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:22px 20px;text-align:center}
+  .stat .num{font-size:clamp(1.7rem,3vw,2.3rem);font-weight:900;line-height:1}
+  .stat .lbl{color:var(--muted);font-size:.82rem;margin-top:8px;font-weight:600}
+
+  /* generic section */
+  .sec{padding:60px 0}
+  .sec-head{max-width:640px;margin-bottom:38px}
+  .sec-head h2{font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:900;margin-bottom:14px}
+
+  /* cards grid */
+  .grid{display:grid;gap:18px}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:26px 22px;transition:transform .2s ease,border-color .2s ease,background .2s}
+  .card:hover{transform:translateY(-4px);border-color:rgba(25,211,197,.4);background:var(--card2)}
+  .card .ico{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;font-size:1.5rem;margin-bottom:16px;background:linear-gradient(135deg,rgba(25,211,197,.2),rgba(255,206,84,.14));border:1px solid var(--line)}
+  .card h3{font-size:1.14rem;margin-bottom:8px;font-weight:800}
+  .card p{color:var(--muted);font-size:.93rem}
+  .card .big{font-size:1.5rem;font-weight:900;color:var(--gold);display:block;margin-bottom:4px}
+
+  /* games */
+  .games-wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:26px;align-items:center}
+  .cat-list{display:flex;flex-direction:column;gap:12px}
+  .cat{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+  .cat .cico{font-size:1.5rem;width:46px;height:46px;display:grid;place-items:center;background:var(--card2);border-radius:12px;flex-shrink:0}
+  .cat .cname{font-weight:800;flex:1}
+  .cat .cname small{display:block;color:var(--muted);font-weight:500;font-size:.8rem}
+  .cat .cnum{font-weight:900;font-size:1.25rem;color:var(--aqua2)}
+  .bar{height:7px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;margin-top:7px}
+  .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--aqua),var(--gold))}
+  .prov{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .prov span{background:var(--card2);border:1px solid var(--line);padding:8px 16px;border-radius:10px;font-weight:700;font-size:.9rem}
+  .count-big{font-size:clamp(3.2rem,9vw,5.5rem);font-weight:900;line-height:1}
+
+  /* pay */
+  .coins{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+  .coin{display:inline-flex;align-items:center;gap:7px;background:var(--card2);border:1px solid var(--line);padding:8px 14px;border-radius:11px;font-weight:800;font-size:.86rem}
+  .coin em{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.7rem;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#2a1c00;font-weight:900}
+  .limits{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:6px}
+  .limit{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .limit b{font-size:1.4rem;color:var(--gold);display:block}
+  .limit small{color:var(--muted)}
+
+  /* login */
+  .login-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px}
+  .lbtn{display:inline-flex;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--line);padding:13px 22px;border-radius:14px;font-weight:800}
+  .lbtn .d{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font-weight:900;font-size:.85rem}
+
+  /* mirrors */
+  .mirror-list{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}
+  .mirror{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 18px;font-weight:700;transition:border-color .2s,background .2s}
+  .mirror:hover{border-color:rgba(25,211,197,.5);background:var(--card2)}
+  .mirror .host{display:flex;align-items:center;gap:10px;overflow:hidden;text-overflow:ellipsis}
+  .mirror .dot{width:9px;height:9px;border-radius:50%;background:var(--aqua);box-shadow:0 0 10px var(--aqua);flex-shrink:0}
+  .mirror .arr{color:var(--aqua2);font-weight:900}
+  .mirror.main{border-color:rgba(255,206,84,.45);background:linear-gradient(100deg,rgba(255,206,84,.1),transparent)}
+  .mirror.main .dot{background:var(--gold);box-shadow:0 0 10px var(--gold)}
+
+  /* pros cons */
+  .pc{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .pcbox{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:26px 24px}
+  .pcbox h3{display:flex;align-items:center;gap:10px;margin-bottom:16px;font-size:1.2rem}
+  .pcbox ul{list-style:none;display:flex;flex-direction:column;gap:11px}
+  .pcbox li{display:flex;gap:11px;color:var(--muted);font-size:.95rem}
+  .pcbox li::before{content:"";width:20px;height:20px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;font-size:.72rem;font-weight:900;margin-top:1px}
+  .pros li::before{content:"✓";background:rgba(25,211,197,.2);color:var(--aqua2)}
+  .cons li::before{content:"!";background:rgba(255,95,126,.18);color:var(--coral)}
+
+  /* faq */
+  .faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0;margin-bottom:12px;overflow:hidden}
+  .faq summary{cursor:pointer;list-style:none;padding:20px 24px;font-weight:800;font-size:1.02rem;display:flex;justify-content:space-between;align-items:center;gap:16px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";color:var(--aqua2);font-size:1.5rem;font-weight:400;transition:transform .2s}
+  .faq details[open] summary::after{transform:rotate(45deg)}
+  .faq .ans{padding:0 24px 22px;color:var(--muted);font-size:.95rem}
+
+  /* cta band */
+  .cta-band{margin:30px 0 0;border-radius:28px;padding:54px 40px;text-align:center;overflow:hidden;position:relative;
+    background:linear-gradient(120deg,rgba(25,211,197,.18),rgba(255,206,84,.14));border:1px solid var(--line)}
+  .cta-band h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:900;margin-bottom:14px}
+  .cta-band p{color:var(--muted);max-width:520px;margin:0 auto 26px}
+  .cta-band .hero-cta{justify-content:center}
+
+  /* footer */
+  footer{margin-top:60px;border-top:1px solid var(--line);padding:40px 0 60px;color:var(--muted);font-size:.86rem}
+  .foot-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:center;margin-bottom:26px}
+  .disclaimer{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px;display:flex;gap:14px;align-items:flex-start;font-size:.84rem}
+  .age{flex-shrink:0;width:42px;height:42px;border-radius:12px;border:2px solid var(--coral);color:var(--coral);display:grid;place-items:center;font-weight:900;font-size:.82rem}
+
+  @media(max-width:920px){
+    .nav-links{display:none}
+    .hero-grid{grid-template-columns:1fr;gap:28px}
+    .island{margin:0 auto;max-width:300px}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .g4{grid-template-columns:repeat(2,1fr)}
+    .g3{grid-template-columns:1fr 1fr}
+    .games-wrap{grid-template-columns:1fr}
+    .mirror-list{grid-template-columns:1fr 1fr}
+    .pc{grid-template-columns:1fr}
+  }
+  @media(max-width:560px){
+    .stats,.g4,.g3,.g2,.mirror-list,.limits{grid-template-columns:1fr}
+    .nav{height:60px}
+    .hero{padding:48px 0 30px}
+    .btn{padding:13px 22px}
+    .cta-band{padding:40px 22px}
+    .float-tag{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo"><span class="mark">🏝</span><span>Bounty<small>casino</small></span></a>
+    <nav class="nav-links">
+      <a href="#bonus">Бонусы</a>
+      <a href="#games">Игры</a>
+      <a href="#pay">Платежи</a>
+      <a href="#mirrors">Зеркала</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <span class="spacer"></span>
+    <a href="https://bounty-casino.club" target="_blank" rel="noopener" class="btn btn-gold">Играть ▸</a>
+  </div>
+</header>
+
+<a id="top"></a>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="badge">🌴 Остров, где выигрывают</span>
+      <h1>Bounty Casino — <span class="grad">райский остров</span> выигрышей</h1>
+      <p class="lead">Больше 12 000 игр, моментальные выплаты в крипте и фиате, щедрые бонусы и вход в одно касание. Полный обзор казино — всё, что нужно знать перед стартом.</p>
+      <div class="hero-cta">
+        <a href="https://bounty-casino.club" target="_blank" rel="noopener" class="btn btn-gold">🎰 Начать играть</a>
+        <a href="#mirrors" class="btn btn-ghost">🔗 Зеркала сайта</a>
+      </div>
+      <div class="hero-chips">
+        <span class="chip">🎮 <b>12 115</b> игр</span>
+        <span class="chip">⚡ <b>10</b> криптовалют</span>
+        <span class="chip">💬 Поддержка <b>24/7</b></span>
+        <span class="chip">🏦 Вывод от <b>$10</b></span>
+      </div>
+    </div>
+    <div>
+      <div class="island">
+        <div class="sun"></div>
+        <div class="emoji">🏝️</div>
+        <div class="wave"></div>
+        <div class="float-tag ft1"><b>100% + 20 FS</b><small>приветственный бонус</small></div>
+        <div class="float-tag ft2"><b>Еженедельно</b><small>кешбек реальными</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><div class="num grad">12 115</div><div class="lbl">игр в каталоге</div></div>
+    <div class="stat"><div class="num grad">5</div><div class="lbl">уровней VIP</div></div>
+    <div class="stat"><div class="num grad">$5</div><div class="lbl">минимальный депозит</div></div>
+    <div class="stat"><div class="num grad">24/7</div><div class="lbl">живая поддержка</div></div>
+  </div>
+</div>
+
+<!-- О КАЗИНО -->
+<section class="sec" id="about">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">О казино</div>
+      <h2>Что такое Bounty Casino</h2>
+      <p class="lead">Bounty — современное онлайн-казино в тропическом стиле «райского острова». Здесь собраны тысячи слотов и live-игр от проверенных провайдеров, быстрые платежи в криптовалюте и привычных валютах, а также полноценная программа бонусов и VIP-уровней. Регистрация занимает меньше минуты — через Google, Telegram или email.</p>
+    </div>
+    <div class="grid g4">
+      <div class="card"><div class="ico">🎁</div><h3>Щедрые бонусы</h3><p>Приветственный пакет, еженедельный кешбек реальными деньгами, рефералка и турниры.</p></div>
+      <div class="card"><div class="ico">⚡</div><h3>Моментальные выплаты</h3><p>Авто-вывод до $200 без ожидания, крипта и фиат. Вывод от $10.</p></div>
+      <div class="card"><div class="ico">🔒</div><h3>Безопасность</h3><p>Защита аккаунта кодом, лимиты ответственной игры, проверка крупных выплат.</p></div>
+      <div class="card"><div class="ico">📱</div><h3>Работает везде</h3><p>Телефон, планшет и ПК — без установки, прямо в браузере.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- БОНУСЫ -->
+<section class="sec" id="bonus">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Бонусы и акции</div>
+      <h2>Что получает игрок</h2>
+      <p class="lead">Бонусная программа начинается с первого захода и работает постоянно — чем активнее играете, тем выше статус и кешбек.</p>
+    </div>
+    <div class="grid g4">
+      <div class="card"><div class="ico">👋</div><span class="big">100% + 20 FS</span><h3>Приветственный бонус</h3><p>Удвоение первого депозита и фриспины на старте.</p></div>
+      <div class="card"><div class="ico">💸</div><span class="big">Еженедельно</span><h3>Кешбек реальными</h3><p>Возврат части проигрыша живыми деньгами, от $1, без отыгрыша.</p></div>
+      <div class="card"><div class="ico">👑</div><span class="big">5 уровней</span><h3>VIP и статусы</h3><p>Повышенный кешбек и привилегии по мере роста уровня.</p></div>
+      <div class="card"><div class="ico">🤝</div><span class="big">$10</span><h3>Реферальная программа</h3><p>Награда за друга от депозита $20.</p></div>
+      <div class="card"><div class="ico">🏆</div><h3>Турниры</h3><p>Регулярные соревнования с призовыми фондами.</p></div>
+      <div class="card"><div class="ico">🎰</div><h3>Джекпоты</h3><p>Накопительные призы, растущие с каждой ставкой.</p></div>
+      <div class="card"><div class="ico">🎡</div><h3>Колесо фортуны</h3><p>Ежедневные крутки и подарки за активность.</p></div>
+      <div class="card"><div class="ico">✅</div><h3>Задания</h3><p>Выполняйте миссии и получайте награды и статус «Первопроходец».</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ИГРЫ -->
+<section class="sec" id="games">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Игры</div>
+      <h2>12 115 игр в одном месте</h2>
+      <p class="lead">Слоты, live-казино с живыми дилерами, краш-игры, быстрые игры и классика. Каталог от провайдеров Gamix, TryToStart и Gregmorn.</p>
+    </div>
+    <div class="games-wrap">
+      <div class="cat-list">
+        <div class="cat"><span class="cico">🎰</span><span class="cname">Слоты и джекпоты<small>самый большой раздел</small><div class="bar"><i style="width:100%"></i></div></span><span class="cnum">11 177</span></div>
+        <div class="cat"><span class="cico">🃏</span><span class="cname">Live-казино<small>живые дилеры</small><div class="bar"><i style="width:28%"></i></div></span><span class="cnum">520</span></div>
+        <div class="cat"><span class="cico">⚡</span><span class="cname">Быстрые игры<small>мины, плинко, кости</small><div class="bar"><i style="width:18%"></i></div></span><span class="cnum">312</span></div>
+        <div class="cat"><span class="cico">🚀</span><span class="cname">Краш-игры<small>иксы за секунды</small><div class="bar"><i style="width:9%"></i></div></span><span class="cnum">77</span></div>
+        <div class="cat"><span class="cico">🎲</span><span class="cname">Настольные<small>рулетка и карты</small><div class="bar"><i style="width:6%"></i></div></span><span class="cnum">29</span></div>
+      </div>
+      <div>
+        <div class="count-big grad">12 115</div>
+        <p class="lead" style="margin:10px 0 6px">игр доступно прямо сейчас — и каталог регулярно пополняется.</p>
+        <div class="prov">
+          <span>🎮 Gamix</span><span>🎮 TryToStart</span><span>🎮 Gregmorn</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ПЛАТЕЖИ -->
+<section class="sec" id="pay">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Платежи</div>
+      <h2>Депозит и вывод</h2>
+      <p class="lead">Пополнение и вывод в криптовалюте и привычных валютах. Мелкие выплаты уходят автоматически — без ожидания.</p>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <h3 style="margin-bottom:14px">💳 Лимиты</h3>
+        <div class="limits">
+          <div class="limit"><b>$5</b><small>мин. депозит</small></div>
+          <div class="limit"><b>$10</b><small>мин. вывод</small></div>
+          <div class="limit"><b>до $200</b><small>авто-вывод без ожидания</small></div>
+          <div class="limit"><b>$50 000</b><small>макс. депозит</small></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:12px">⚡ Криптовалюты</h3>
+        <div class="coins">
+          <span class="coin"><em>₮</em> USDT</span><span class="coin"><em>₿</em> BTC</span><span class="coin"><em>Ξ</em> ETH</span>
+          <span class="coin"><em>T</em> TON</span><span class="coin"><em>$</em> USDC</span><span class="coin"><em>T</em> TRX</span>
+          <span class="coin"><em>S</em> SOL</span><span class="coin"><em>Ł</em> LTC</span><span class="coin"><em>B</em> BNB</span><span class="coin"><em>Ð</em> DOGE</span>
+        </div>
+        <h3 style="margin:18px 0 10px">💱 Валюты</h3>
+        <div class="coins">
+          <span class="coin">₽ RUB</span><span class="coin">$ USD</span><span class="coin">€ EUR</span><span class="coin">₴ UAH</span><span class="coin">и другие</span>
+        </div>
+        <p style="margin-top:14px;color:var(--muted);font-size:.9rem">Платёжные системы: PayGateCore, NirvanaPay, NicePay + прямые крипто-кошельки.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ВХОД -->
+<section class="sec" id="login">
+  <div class="wrap">
+    <div class="grid g2" style="align-items:center">
+      <div>
+        <div class="eyebrow">Вход и регистрация</div>
+        <h2 style="font-size:clamp(1.6rem,3.2vw,2.3rem);font-weight:900;margin-bottom:14px">Регистрация за минуту</h2>
+        <p class="lead" style="margin-bottom:18px">Войти можно в одно касание — через Google или Telegram, либо по email и логину. Аккаунт защищён кодом подтверждения.</p>
+        <div class="login-row">
+          <span class="lbtn"><span class="d" style="background:#fff;color:#444">G</span> Google</span>
+          <span class="lbtn"><span class="d" style="background:#29a9eb;color:#fff">✈</span> Telegram</span>
+          <span class="lbtn"><span class="d" style="background:var(--card);color:var(--aqua2)">@</span> Email / логин</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:14px">🛡 Безопасность и честная игра</h3>
+        <ul class="pcbox pros" style="border:0;padding:0;background:none"><li>Подтверждение входа кодом</li><li>Период «охлаждения» и напоминания о времени в игре</li><li>Проверка личности при крупных выплатах (от $2000)</li><li>Только для игроков 18+</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ЗЕРКАЛА -->
+<section class="sec" id="mirrors">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Доступ к сайту</div>
+      <h2>Рабочие зеркала</h2>
+      <p class="lead">Если основной адрес недоступен — заходите через любое зеркало. Все ведут на один и тот же сайт Bounty.</p>
+    </div>
+    <div class="mirror-list">
+      <a href="https://bounty-casino.club" target="_blank" rel="noopener" class="mirror main"><span class="host"><span class="dot"></span>bounty-casino.club</span><span class="arr">▸</span></a>
+      <a href="https://bountycasino.app" target="_blank" rel="noopener" class="mirror"><span class="host"><span class="dot"></span>bountycasino.app</span><span class="arr">▸</span></a>
+      <a href="https://bountycasino.games" target="_blank" rel="noopener" class="mirror"><span class="host"><span class="dot"></span>bountycasino.games</span><span class="arr">▸</span></a>
+      <a href="https://bounty-play.net" target="_blank" rel="noopener" class="mirror"><span class="host"><span class="dot"></span>bounty-play.net</span><span class="arr">▸</span></a>
+      <a href="https://play.bountycasino.games" target="_blank" rel="noopener" class="mirror"><span class="host"><span class="dot"></span>play.bountycasino.games</span><span class="arr">▸</span></a>
+      <a href="https://bntygo.com" target="_blank" rel="noopener" class="mirror"><span class="host"><span class="dot"></span>bntygo.com <small style="color:var(--muted)">короткая</small></span><span class="arr">▸</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ПЛЮСЫ / МИНУСЫ -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head"><div class="eyebrow">Честно</div><h2>Плюсы и на что обратить внимание</h2></div>
+    <div class="pc">
+      <div class="pcbox pros">
+        <h3>👍 Плюсы</h3>
+        <ul>
+          <li>Огромный каталог — более 12 000 игр</li>
+          <li>Крипта и фиат, моментальный авто-вывод до $200</li>
+          <li>Еженедельный кешбек реальными деньгами без отыгрыша</li>
+          <li>Вход в одно касание через Google и Telegram</li>
+          <li>Низкий порог входа — депозит от $5</li>
+          <li>Поддержка 24/7 и рабочие зеркала</li>
+        </ul>
+      </div>
+      <div class="pcbox cons">
+        <h3>👀 На что обратить внимание</h3>
+        <ul>
+          <li>Крупные выплаты (от $2000) требуют проверки личности (KYC)</li>
+          <li>Доступность зависит от региона — используйте зеркала</li>
+          <li>Бонусы имеют условия — читайте правила акций</li>
+          <li>Азартные игры — только для совершеннолетних, играйте ответственно</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="sec-head"><div class="eyebrow">Частые вопросы</div><h2>FAQ</h2></div>
+    <div class="faq">
+      <details open><summary>Как зарегистрироваться в Bounty?</summary><div class="ans">Нажмите «Войти» или «Регистрация» и выберите удобный способ: Google, Telegram или email с логином. Это занимает меньше минуты.</div></details>
+      <details><summary>Какой минимальный депозит и вывод?</summary><div class="ans">Минимальный депозит — $5, минимальный вывод — $10. Суммы до $200 выводятся автоматически, без ожидания.</div></details>
+      <details><summary>Можно ли играть в криптовалюте?</summary><div class="ans">Да. Поддерживаются USDT, BTC, ETH, TON, USDC, TRX, SOL, LTC, BNB и DOGE, а также валюты RUB, USD, EUR, UAH и другие.</div></details>
+      <details><summary>Что делать, если сайт не открывается?</summary><div class="ans">Используйте любое из рабочих зеркал из раздела выше — все они ведут на один и тот же сайт, аккаунт и баланс сохраняются.</div></details>
+      <details><summary>Какие бонусы доступны новичкам?</summary><div class="ans">Приветственный бонус 100% к первому депозиту и 20 фриспинов, далее — еженедельный кешбек, турниры, джекпоты, колесо фортуны и VIP-программа.</div></details>
+      <details><summary>Сколько игр в казино?</summary><div class="ans">В каталоге 12 115 игр: 11 177 слотов, 520 live-игр, 312 быстрых игр, 77 краш-игр и 29 настольных.</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="sec">
+  <div class="wrap">
+    <div class="cta-band">
+      <h2>Готовы испытать удачу на острове?</h2>
+      <p>Регистрация за минуту, бонус на старте и тысячи игр. Добро пожаловать в Bounty.</p>
+      <div class="hero-cta">
+        <a href="https://bounty-casino.club" target="_blank" rel="noopener" class="btn btn-gold">🏝 Играть в Bounty</a>
+        <a href="#mirrors" class="btn btn-aqua">🔗 Открыть зеркало</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <a href="#top" class="logo"><span class="mark">🏝</span><span>Bounty<small>casino</small></span></a>
+      <div style="display:flex;gap:18px;flex-wrap:wrap">
+        <a href="#bonus">Бонусы</a><a href="#games">Игры</a><a href="#pay">Платежи</a><a href="#mirrors">Зеркала</a><a href="#faq">FAQ</a>
+      </div>
+    </div>
+    <div class="disclaimer">
+      <span class="age">18+</span>
+      <div>Азартные игры могут вызывать зависимость. Играйте ответственно и только на те средства, которые готовы потратить. Этот обзор носит информационный характер. Доступность сервиса и условия акций зависят от региона и правил казино.</div>
+    </div>
+    <p style="margin-top:20px;opacity:.6">© Bounty Casino — «Остров, где выигрывают». Обзор подготовлен на основе актуальных данных сайта.</p>
+  </div>
+</footer>
+
+</body>
+</html>
